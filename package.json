@@ -14,7 +14,7 @@
     "typecheck": "tsc -p packages/core/tsconfig.json --noEmit",
     "build:core": "tsc -p packages/core/tsconfig.json",
     "check:core": "npm run build:core && node scripts/smoke-core.js",
-    "verify": "npm run typecheck && node scripts/smoke-core.js"
+    "verify": "npm run typecheck && npm run check:core"
   },
   "devDependencies": {
     "typescript": "^5.9.3"
