@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trainingarc.app/schemas/quest.schema.json",
+  "title": "Quest",
+  "description": "One generated day of training. Produced deterministically by the quest generator (no LLM), so the same inputs must always yield the same quest.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["date", "title", "brief", "blocks", "estimatedMinutes", "xpReward", "status"],
+  "properties": {
+    "date": { "type": "string", "format": "date" },
+    "title": { "type": "string", "maxLength": 60 },
+    "brief": { "type": "string", "maxLength": 200 },
+    "blocks": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["exerciseSlug", "sets", "restSeconds"],
+        "properties": {
+          "exerciseSlug": { "type": "string" },
+          "sets": { "type": "integer", "minimum": 1, "maximum": 10 },
+          "reps": { "type": "integer", "minimum": 1, "maximum": 100 },
+          "seconds": { "type": "integer", "minimum": 5, "maximum": 600 },
+          "restSeconds": { "type": "integer", "minimum": 15, "maximum": 300 },
+          "note": { "type": "string", "maxLength": 120 }
+        },
+        "oneOf": [{ "required": ["reps"] }, { "required": ["seconds"] }]
+      }
+    },
+    "estimatedMinutes": { "type": "integer", "minimum": 5, "maximum": 90 },
+    "xpReward": { "type": "integer", "minimum": 0, "maximum": 400 },
+    "bossBattle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "target", "rewardTitle"],
+      "properties": {
+        "name": { "type": "string", "maxLength": 60 },
+        "target": { "type": "string", "maxLength": 120 },
+        "rewardTitle": { "type": "string", "maxLength": 40 }
+      }
+    },
+    "status": { "enum": ["open", "done", "skipped"] }
+  }
+}

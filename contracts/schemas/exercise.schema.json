@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trainingarc.app/schemas/exercise.schema.json",
+  "title": "Exercise",
+  "description": "One row of the seeded movement library. 60 rows in v1, 300 by v1.1. Every row must be medically sane and carry its own cues.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["slug", "name", "family", "difficulty", "equipment", "cues", "flavor"],
+  "properties": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 48 },
+    "name": { "type": "string", "maxLength": 60 },
+    "family": { "enum": ["push", "pull", "legs", "core", "skill", "mobility", "conditioning"] },
+    "difficulty": { "type": "integer", "minimum": 1, "maximum": 10 },
+    "equipment": {
+      "type": "array",
+      "items": { "enum": ["none", "pullup_bar", "rings", "parallettes", "resistance_bands", "dip_bars", "wall"] },
+      "minItems": 1
+    },
+    "cues": { "type": "array", "minItems": 2, "maxItems": 4, "items": { "type": "string", "maxLength": 120 } },
+    "flavor": { "type": "string", "maxLength": 160 },
+    "safetyNote": { "type": "string", "maxLength": 240 },
+    "regressionOf": { "type": "string" },
+    "progressionOf": { "type": "string" },
+    "unlockBenchmark": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reps": { "type": "integer", "minimum": 1 },
+        "seconds": { "type": "integer", "minimum": 5 },
+        "sets": { "type": "integer", "minimum": 1, "maximum": 5 }
+      }
+    }
+  }
+}

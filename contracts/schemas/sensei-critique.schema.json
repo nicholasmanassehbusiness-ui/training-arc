@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trainingarc.app/schemas/sensei-critique.schema.json",
+  "title": "SenseiCritique",
+  "description": "The only shape SENSEI may return. Validated server-side with zod; a response that fails this schema is discarded and the next model tier is tried.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["mode", "grade", "headline", "verdict", "fixes", "keep", "nextSession", "disciplineScore", "fallback"],
+  "properties": {
+    "mode": {
+      "enum": ["session_critique", "weekly_audit", "plan_adjust", "form_photo", "arc_review"]
+    },
+    "grade": { "enum": ["S", "A", "B", "C", "D", "E"] },
+    "headline": { "type": "string", "minLength": 8, "maxLength": 120 },
+    "verdict": { "type": "string", "minLength": 40, "maxLength": 900 },
+    "fixes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["issue", "fix"],
+        "properties": {
+          "issue": { "type": "string", "minLength": 8, "maxLength": 240 },
+          "fix": { "type": "string", "minLength": 8, "maxLength": 280 },
+          "drill": { "type": "string", "maxLength": 140 }
+        }
+      }
+    },
+    "keep": { "type": "string", "minLength": 8, "maxLength": 240 },
+    "nextSession": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["change", "reason"],
+      "properties": {
+        "change": { "type": "string", "minLength": 5, "maxLength": 240 },
+        "reason": { "type": "string", "minLength": 5, "maxLength": 240 }
+      }
+    },
+    "disciplineScore": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "fallback": { "type": "boolean" }
+  }
+}
