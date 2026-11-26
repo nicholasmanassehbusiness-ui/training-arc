@@ -1,0 +1,22 @@
+{
+  "name": "training-arc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Calisthenics training with an AI sensei that critiques your work, levels you up, and runs your 16-week arc. Web + Android + iOS + desktop, zero budget.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "tsc -p packages/core/tsconfig.json --noEmit",
+    "build:core": "tsc -p packages/core/tsconfig.json",
+    "check:core": "npm run build:core && node scripts/smoke-core.js",
+    "verify": "npm run typecheck && node scripts/smoke-core.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
